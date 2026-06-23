@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: exec1
+  labels:
+    app: exec1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: exec1
+  template:
+    metadata:
+      labels:
+        app: exec1
+    spec:
+      containers:
+        - name: exec1
+          image: flavioterenghi/exec1:latest
+          ports:
+            - containerPort: 5050
+          envFrom:
+            - secretRef:
+                name: exec1-secret
